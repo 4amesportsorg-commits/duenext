@@ -1,5 +1,5 @@
 // DueNext offline cache. Version follows the app and both legal pages.
-const CACHE = "duenext-5f13b927cdcb";
+const CACHE = "duenext-b9496e900fcc";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "terms.html"];
 
 self.addEventListener("install", event => {
@@ -16,6 +16,7 @@ self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.searchParams.has("code") || url.searchParams.has("error")) return;
   // Pages: try the network first so updates arrive, fall back to the saved copy offline.
   if (req.mode === "navigate") {
     const page = ["privacy.html", "terms.html", "index.html", "./"].find(path =>
