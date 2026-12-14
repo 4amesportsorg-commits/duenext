@@ -1,6 +1,6 @@
-// DueNext offline cache. Version follows the app and privacy notice.
-const CACHE = "duenext-731724c26327";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html"];
+// DueNext offline cache. Version follows the app and both legal pages.
+const CACHE = "duenext-ccf59fd0c9b4";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html", "terms.html"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
@@ -18,13 +18,16 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   // Pages: try the network first so updates arrive, fall back to the saved copy offline.
   if (req.mode === "navigate") {
-    const page = url.pathname === new URL("privacy.html", self.registration.scope).pathname ? "privacy.html" : "index.html";
+    const page = ["privacy.html", "terms.html", "index.html", "./"].find(path =>
+      url.pathname === new URL(path, self.registration.scope).pathname);
+    if (!page || url.origin !== location.origin) return;
+    const key = page === "./" ? "index.html" : page;
     event.respondWith(fetch(req).then(async res => {
       if (res.ok) {
-        try { await (await caches.open(CACHE)).put(page, res.clone()); } catch (e) { /* Keep the live response. */ }
+        try { await (await caches.open(CACHE)).put(key, res.clone()); } catch (e) { /* Keep the live response. */ }
       }
       return res;
-    }).catch(() => caches.match(page, {cacheName: CACHE})));
+    }).catch(() => caches.match(key, {cacheName: CACHE})));
     return;
   }
   // App files and Google Fonts: serve saved copy, refresh it in the background.
