@@ -340,24 +340,35 @@
       .diff-note.up { background: var(--danger-bg); color: var(--danger); }
       .diff-note.down { background: var(--accent-soft); color: var(--accent-strong); }
       .switch-row {
-        display: flex; align-items: center; justify-content: space-between; gap: 14px;
-        min-height: 52px; padding: 6px 0;
+        display:flex; align-items:center; justify-content:space-between; gap:14px;
+        min-height:52px; padding:8px 0; cursor:pointer; touch-action:manipulation;
+        scroll-margin-block:16px 150px;
       }
-      .switch-row .sw-label { font-weight: 600; font-size: 15px; }
-      .switch-row .sw-sub { font-size: 13.5px; color: var(--muted); }
-      .switch { position: relative; flex-shrink: 0; width: 58px; height: 34px; }
-      .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+      .switch-row .sw-label { display:block; font-weight:600; font-size:15px; }
+      .switch-row .sw-sub { display:block; font-size:13.5px; color:var(--muted); margin-top:3px; }
+      .switch { position:relative; flex:none; width:58px; height:44px; }
+      .switch input {
+        position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0;
+        z-index:1; cursor:pointer; touch-action:manipulation;
+      }
       .switch .track {
-        position: absolute; inset: 0; border-radius: 999px; background: var(--surface-2);
-        border: 1.5px solid var(--line); transition: background 0.15s;
+        position:absolute; inset:5px 0; border-radius:999px; background:var(--surface-2);
+        box-shadow:inset 0 0 0 1.5px var(--muted); pointer-events:none;
       }
       .switch .track::after {
-        content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px;
-        border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line); transition: left 0.15s;
+        content:""; position:absolute; top:4px; left:4px; width:26px; height:26px;
+        border-radius:50%; background:var(--muted);
       }
-      .switch input:checked + .track { background: var(--accent); border-color: var(--accent); }
-      .switch input:checked + .track::after { left: 25px; }
-      .switch input:focus-visible + .track { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .switch input:checked + .track { background:var(--accent); box-shadow:none; }
+      .switch input:checked + .track::after { transform:translateX(24px); background:var(--accent-ink); }
+      .switch input:focus-visible + .track { outline:3px solid var(--accent); outline-offset:3px; }
+      @media (prefers-reduced-motion:no-preference) {
+        .switch .track, .switch .track::after { transition:transform .15s ease, background-color .15s ease; }
+      }
+      @media (forced-colors:active) {
+        .switch .track { outline:1px solid ButtonText; }
+        .switch .track::after, .switch input:checked + .track::after { background:ButtonText; }
+      }
       .sheet-actions { display: flex; gap: 10px; margin-top: 18px; }
       .sheet-actions .btn { flex: 1; }
       .sheet-footer {
@@ -1348,16 +1359,16 @@ dialog .bill-card {margin:0}
               </select>
             </div>
           </div>
-          <div class="switch-row">
-            <div>
-              <div class="sw-label">Autopay</div>
-              <div class="sw-sub">Turn on if this bill is paid automatically.</div>
-            </div>
+          <label class="switch-row" for="fAutopay">
+            <span>
+              <span class="sw-label" id="autopayLabel">Autopay</span>
+              <span class="sw-sub" id="autopayHint">Turn on if your bank or biller already pays this bill automatically. DueNext only tracks it.</span>
+            </span>
             <span class="switch">
-              <input type="checkbox" id="fAutopay" />
+              <input type="checkbox" role="switch" id="fAutopay" aria-labelledby="autopayLabel" aria-describedby="autopayHint" />
               <span class="track" aria-hidden="true"></span>
             </span>
-          </div>
+          </label>
           <div class="sheet-footer">
             <div class="sheet-actions">
               <button class="btn" type="button" id="billCancelBtn">Cancel</button>

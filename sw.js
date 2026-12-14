@@ -1,5 +1,5 @@
 // DueNext offline cache. Version changes whenever index.html changes.
-const CACHE = "duenext-fa9bd592aac9";
+const CACHE = "duenext-c9c1fd86e551";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html"];
 
 self.addEventListener("install", event => {
