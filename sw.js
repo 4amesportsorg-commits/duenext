@@ -1,5 +1,5 @@
-// DueNext offline cache. Version changes whenever index.html changes.
-const CACHE = "duenext-c9c1fd86e551";
+// DueNext offline cache. Version follows the app and privacy notice.
+const CACHE = "duenext-69db2b9965be";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "privacy.html"];
 
 self.addEventListener("install", event => {
@@ -18,11 +18,13 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   // Pages: try the network first so updates arrive, fall back to the saved copy offline.
   if (req.mode === "navigate") {
-    event.respondWith(fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put("index.html", copy));
+    const page = url.pathname === new URL("privacy.html", self.registration.scope).pathname ? "privacy.html" : "index.html";
+    event.respondWith(fetch(req).then(async res => {
+      if (res.ok) {
+        try { await (await caches.open(CACHE)).put(page, res.clone()); } catch (e) { /* Keep the live response. */ }
+      }
       return res;
-    }).catch(() => caches.match(req).then(r => r || caches.match("index.html"))));
+    }).catch(() => caches.match(page, {cacheName: CACHE})));
     return;
   }
   // App files and Google Fonts: serve saved copy, refresh it in the background.

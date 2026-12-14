@@ -1,36 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>DueNext Privacy Policy</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
-  body { font: 17px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2a2c; max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 28px; margin-bottom: 4px; } h2 { font-size: 19px; margin-top: 32px; }
-  .updated { color: #5b6b6d; margin-top: 0; } a { color: #0f766e; }
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:#f4f8f6;color:#122f2c;font:17px/1.6 system-ui,sans-serif}main{width:min(100%,810px);margin:auto;padding:24px 16px 56px}a{color:#006255;text-underline-offset:3px}a:focus-visible{outline:3px solid #ad570d;outline-offset:3px}
+section{border-radius:22px;border:1px solid #dfeae5;background:white;padding:clamp(18px,4vw,40px);margin-top:18px;overflow-wrap:anywhere}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.2;margin:0 0 12px}h1{font-size:clamp(30px,5vw,42px)}h2{font-size:clamp(25px,4vw,31px)}h3{font-size:21px;color:#00695b;margin-top:26px}
+.date,.top{font-size:14px;font-weight:600}.date{color:#536d68}aside{border-radius:14px;padding:16px 19px;background:#d5f1e7;color:#064a40;font-weight:600}
+nav ol{padding-left:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin:22px 0}p{margin:12px 0 16px}
+@media(max-width:620px){nav ol{grid-template-columns:1fr}body{font-size:16px}main{padding:16px 10px 40px}}
+@media(prefers-color-scheme:dark){body{color:#f5f7ed;background:#111513}section{background:#1d221f;border-color:#313a32}a,h3{color:#c6f67a}.date{color:#bfcebf}aside{color:#f5f7ed;background:#303e28}}
+@media print{nav,.top,main>a{display:none}section,main{border:0;padding:0}h2,h3{break-after:avoid}}
 </style>
 <link rel="canonical" href="https://4amesportsorg-commits.github.io/duenext/privacy.html">
-<meta name="description" content="How DueNext handles your data: bills stay on your device, no sign-up, no tracking.">
+<meta name="description" content="How DueNext stores bills, handles reminders, shares summaries and lets you manage or erase records.">
 </head>
 <body>
-<p><a href="./">&larr; Back to DueNext</a></p>
+<main id="top">
+<a href="./">← Back to DueNext</a>
+<section id="section-1">
 <h1>DueNext Privacy Policy</h1>
-<p class="updated">Web version &middot; Last updated: December 9, 2026</p>
-<h2>Your data stays on your device</h2>
-<p>Your bills, accounts, balances, payment history and settings are saved only in this browser on this device. DueNext has no sign-in and no server that receives them, and we can't see them. Clearing this site's data in your browser, or removing the app from your home screen, deletes them. Data does not sync between devices.</p>
-<h2>No ads, no tracking</h2>
-<p>The web version of DueNext shows no ads and uses no analytics or tracking tools. We do not collect, sell or share personal data.</p>
-<h2>Fonts and hosting</h2>
-<p>The app's typeface is loaded from Google Fonts, and the site is hosted on GitHub Pages. Like any website, those services receive your device's IP address and basic browser information when the page loads, under their own privacy policies. No bill information is included.</p>
-<h2>Reminders</h2>
-<p>If you turn on reminders, your browser may ask for permission to show notifications. Reminders are created on your device; nothing is sent to us.</p>
-<h2>Children</h2>
-<p>DueNext is not directed at children under 13.</p>
-<h2>Changes</h2>
-<p>If this policy changes, the new version will be posted here with a new date.</p>
-<h2>Contact</h2>
-<p>Questions or problems: <a href="https://github.com/4amesportsorg-commits/duenext/issues">contact us on GitHub</a>.</p>
+<p class="date">Web app &nbsp;·&nbsp; Updated 14 December 2026</p>
+<aside>DueNext saves your bills in the browser or installed web app you use. We have no central copy of those records to look up or restore. GitHub receives technical information when you visit. Other people may see what you send to support, share or save outside the app.</aside>
+<nav aria-label="Contents">
+<ol>
+<li>
+<a href="#section-1">Overview</a>
+</li>
+<li>
+<a href="#section-2">Data and storage</a>
+</li>
+<li>
+<a href="#section-3">Sharing and deletion</a>
+</li>
+<li>
+<a href="#section-4">Support and retention</a>
+</li>
+<li>
+<a href="#section-5">Legal grounds and security</a>
+</li>
+<li>
+<a href="#section-6">Privacy rights</a>
+</li>
+</ol>
+</nav>
+<h3>Which version you are using</h3>
+<p>This notice covers the <a rel="noopener noreferrer" href="https://4amesportsorg-commits.github.io/duenext/">DueNext web app</a> in a browser or installed from the web, including on iPhone and Android. This notice does not cover the native Android app.</p>
+<p>The web app has no sign-in, advertising, analytics service or paid subscription. We do not sell your web app data, share it for cross-site advertising or use it to build marketing profiles. GitHub hosts the site and records technical requests.</p>
+<h3>What the app can do</h3>
+<p>
+<strong>Autopay is a label.</strong> Turn it on only if you have already arranged automatic payment elsewhere. DueNext cannot access a bank account, set up a debit, transfer money or verify that a payment cleared. Mark paid records your entry in History.</p>
+<p>
+<strong>Check important dates and amounts.</strong> DueNext is a planning tool. It does not give personalised financial advice or guarantee that a bill will be paid. Forecasts use your entries and may be incomplete. Reminders depend on the device, browser and permissions. Check statements and payment confirmations with your bank or biller.</p>
+<h3>Where to ask for help</h3>
+<p>Use the public <a rel="noopener noreferrer" href="https://github.com/4amesportsorg-commits/duenext/issues">GitHub issue tracker</a> for general questions. For a privacy or security concern, request a private way to follow up without describing the issue publicly. Never post a backup, account information, an unredacted screenshot or a private request there.</p>
+<a class="top" href="#top">Back to top ↑</a>
+</section>
+<section id="section-2">
+<h2>What the web app uses</h2>
+<h3>Records you enter or restore</h3>
+<p>
+<strong>Bills.</strong> We use the name, category, current and previous amount, due date, repeat schedule, account link, Autopay flag and reminder choice to build your calendar, show upcoming bills and flag changes. The app keeps local record identifiers and archive status so you can edit or restore bills.</p>
+<p>
+<strong>Accounts.</strong> You can enter an account nickname and an optional balance. The app compares scheduled amounts with your balance to estimate cash flow and possible shortfalls. Leaving the balance empty limits projections for that account.</p>
+<p>
+<strong>History.</strong> When you mark a bill paid, the app records its name, amount, linked account identifier, due date and payment date. It keeps details needed to undo the entry and adjust the next due date. Entries come from you, a file you select or clearly marked sample data. We do not import bank transactions.</p>
+<h3>Browser storage and offline access</h3>
+<p>The app uses local storage for records, dashboard choice, tour status, installation and reminder preferences, and the last reminder date. Session storage can remember that you dismissed the install prompt until the browsing session ends. The browser can cache app files through a service worker, a browser feature that helps the app reopen offline.</p>
+<p>The tracker does not set advertising or analytics cookies or use tracking pixels. We do not track browsing across sites, whether or not the browser sends a Do Not Track signal. Blocking storage may prevent saving. Private browsing, low storage, device resets and browser cleanup can remove records. Different browsers, profiles and installations can have separate copies. DueNext provides no automatic sync between them.</p>
+<h3>Requests to the hosting service</h3>
+<p>When you open or update the site, your browser requests files from GitHub Pages. GitHub logs visitor IP addresses for security. Requests can also include the requested path and query, time, browser and device details and referring page. Do not put private data in a URL.</p>
+<p>These requests do not include your saved bill entries. The current app bundles its typeface, so opening it does not send a font request to Google. See <a rel="noopener noreferrer" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages logging</a> and the <a rel="noopener noreferrer" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> for the host’s own processing.</p>
+<a class="top" href="#top">Back to top ↑</a>
+</section>
+<section id="section-3">
+<h2>Sharing and deleting records</h2>
+<h3>What others may see</h3>
+<p>
+<strong>Reminders.</strong> The bell opens Alerts and reminders. If you enable reminders, the browser may ask for permission. DueNext checks bills locally. A notification may show a bill name, amount, due date and how many other bills are due soon. A widget, where available, may show a total, next bill or alert. Anyone who can see the screen or a mirrored notification may see these details.</p>
+<p>To stop reminders, open the bell, select <strong>Reminders on</strong> and confirm <strong>Turn off</strong>. You can also revoke notification permission in your browser or device settings. Per-bill choices remain saved. Dismiss existing notifications separately. In-app alerts can still appear.</p>
+<p>
+<strong>Share.</strong> The summary includes the bill name, amount, due date, category, frequency, account nickname, Autopay status and any reminder interval. The system share menu can pass it to an app or recipient you choose. If sharing is unavailable or fails, DueNext may copy it to the clipboard. Clipboard history or device sync can keep a copy.</p>
+<h3>Backups and recovery</h3>
+<p>Under <strong>Bills</strong>, choose <strong>Save backup file</strong> to export a readable JSON file with your accounts, balances, active and archived bills, payment history, record identifiers, demo status and export time. DueNext does not encrypt this file. Anyone with access can read it. A synced downloads folder may send it to your cloud provider.</p>
+<p>Store it privately. Use <strong>Restore from backup</strong> only with a file you trust. The app reads the selected file locally to check it and show a confirmation. If you confirm, its records replace your current data. It does not merge the two sets. Copies held by recipients or storage providers follow their own rules.</p>
+<h3>How to remove data</h3>
+<p>Use <strong>Edit</strong> to correct an entry. <strong>Archive</strong> keeps the bill. Deleting an archived bill leaves past payments in History. Deleting an account removes its link from bills. To clear all bills, accounts and payments in the current copy, choose <strong>Bills → Erase everything</strong> and confirm.</p>
+<p>Settings and cached files may remain. To reset those, clear site data for the host in each browser or installation you used. This can affect other pages on that host. Removing a home screen icon alone may leave data behind. Delete separate exports, cloud copies and messages wherever you saved them.</p>
+<a class="top" href="#top">Back to top ↑</a>
+</section>
+<section id="section-4">
+<h2>Information we may receive</h2>
+<h3>Support and public reports</h3>
+<p>If you contact us, we may receive your email address or username, message, dates, device and browser details you supply, and attachments. We use them to respond, investigate faults, resolve privacy requests and protect the service. We may keep a record of the outcome. Without enough detail to identify the problem we may be unable to help.</p>
+<p>Use sample values when reporting an issue. Public GitHub posts can be indexed, copied or redistributed. If you post private details by mistake, remove or edit the post promptly and contact us privately. We cannot retrieve copies already made by others.</p>
+<h3>Who may receive information</h3>
+<p>Our hosting and communication providers process information needed to deliver the site and messages. We limit access to the people handling your request. Where necessary and lawful, we may disclose limited information to advisers, authorities or courts to meet legal obligations, address a security incident or defend a claim. We do not have a central bill database to disclose.</p>
+<h3>How long information is kept</h3>
+<p>
+<strong>On your device.</strong> There is no automatic expiry for bill records or persistent settings. They stay until changed, deleted or removed by the browser or device. Offline files can be replaced during updates. Separate backups remain until you or the storage service remove them.</p>
+<p>
+<strong>Support and complaints.</strong> We retain correspondence while resolving the issue and for as long as needed to document the response, handle a dispute or meet an applicable recordkeeping duty. We then delete or anonymise it. Public posts and provider logs follow the provider’s retention rules.</p>
+<p>
+<strong>Copies outside the app.</strong> Clearing DueNext does not remove an email, public post or hosting log. Contact us about our copies and the relevant provider about information it controls.</p>
+<h3>International processing</h3>
+<p>GitHub may process technical and public support data in the United States and other countries. Its <a rel="noopener noreferrer" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> describes transfer safeguards, including standard contractual clauses and applicable data privacy frameworks. Your chosen sharing and storage services may also process copies abroad.</p>
+<p>Where our own transfers require protection, we use an applicable adequacy decision, approved contract terms or another lawful transfer route. Contact us to ask where your information is handled and how to obtain relevant safeguards.</p>
+<a class="top" href="#top">Back to top ↑</a>
+</section>
+<section id="section-5">
+<h2>Legal grounds and safeguards</h2>
+<h3>When a legal basis is required</h3>
+<p>If EU or UK data protection law applies to our processing, the grounds below apply only to the extent the conditions for each are met. You can ask us which ground applies to a particular use. We assess rules about reading or writing data on a device separately.</p>
+<p>
+<strong>Providing the tracker.</strong> Where we have an agreement with you, we rely on performance of that agreement for processing objectively necessary to provide the tools you request, such as storing entries and calculating schedules. Where there is no agreement, our legitimate interest is to provide the local tracking functions you choose, subject to your rights and interests.</p>
+<p>
+<strong>Security and support.</strong> We have a legitimate interest in delivering the site reliably, preventing misuse, resolving problems and protecting legal rights. We limit this processing to what is necessary and weigh the effect on you. You can object on grounds related to your circumstances.</p>
+<p>
+<strong>Choice and consent.</strong> We ask before enabling optional device notifications. You can turn them off. Where consent is legally required for a use of information or device storage, you may refuse or withdraw it. Withdrawal does not change the lawfulness of earlier processing. A notification permission does not authorise advertising.</p>
+<p>
+<strong>Legal duties.</strong> We may need to keep a limited record of requests, respond to a lawful order or notify people about a data breach to comply with applicable law.</p>
+<h3>Protecting financial information</h3>
+<p>The website uses HTTPS. DueNext does not add a separate password or encryption layer to the records in browser storage. Someone with access to your unlocked profile, an extension with sufficient permissions or code running on the same web origin may be able to read them. The origin includes other pages under the same protocol, host and port.</p>
+<p>Use a screen lock, keep the browser updated and choose neutral labels such as “Monthly bill”. Bill names may reveal sensitive details about health, religion or other private matters. Avoid full account or card numbers, government identifiers, passwords, PINs, security codes or medical information.</p>
+<p>Do not enter another person’s information unless you have authority to do so. If you suspect exposure, secure the device and contact us privately. Tell us what happened and when, without sending financial records. We will assess incidents affecting information we control and notify affected people and authorities when required.</p>
+<a class="top" href="#top">Back to top ↑</a>
+</section>
+<section id="section-6">
+<h2>Your rights and choices</h2>
+<h3>How to make a request</h3>
+<p>Use a private channel for personal details. Describe your request and the information involved. If you contacted us before, give the approximate date and channel. We may ask for enough information to confirm identity or authority. We will not ask for your banking password, one-time code or a full bill backup to verify a privacy request.</p>
+<p>We respond within the time required by applicable law. If we cannot act, we will explain why and describe available review or complaint routes. We can help you find the local controls, but cannot remotely read, correct, delete or recover entries held only in your browser.</p>
+<h3>Rights depend on where you live</h3>
+<p>
+<strong>EU, EEA and UK.</strong> Where applicable you may request access, correction, deletion, restriction or a portable copy, object to certain uses and withdraw consent. You may complain directly to your <a rel="noopener noreferrer" href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">local data protection authority</a> or the <a rel="noopener noreferrer" href="https://ico.org.uk/make-a-complaint/">UK Information Commissioner</a>. We do not use forecasts for credit scoring or decisions with legal or similarly significant effects.</p>
+<p>
+<strong>United States.</strong> Where state law applies, you may have rights to know, access, correct, delete or obtain a copy, use an authorised agent, appeal a refusal, limit certain sensitive data uses or opt out of sales, targeted advertising and certain profiling. The web tracker does not engage in those advertising or sales activities. We do not penalise you for exercising privacy rights.</p>
+<p>
+<strong>India and other locations.</strong> You may contact us about access, correction, erasure, consent or a grievance. Where available under law, you may nominate someone to exercise rights or seek review by the appropriate authority. These options do not limit mandatory rights where you live.</p>
+<h3>Children and families</h3>
+<p>DueNext is designed for adults managing household bills. We do not direct the service to children or knowingly seek their personal information. If a child has shared personal details with us, a parent or guardian can contact us privately so we can investigate and remove them where required.</p>
+<h3>Changes to the policy</h3>
+<p>We will date revisions on the <a rel="noopener noreferrer" href="https://4amesportsorg-commits.github.io/duenext/privacy.html">privacy page</a>, explain material changes and obtain any consent required before a new use begins. This notice does not waive your legal rights.</p>
+<a class="top" href="#top">Back to top ↑</a>
+</section>
+<a href="./">← Back to DueNext</a>
+</main>
 </body>
 </html>
